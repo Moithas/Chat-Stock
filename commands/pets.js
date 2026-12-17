@@ -1448,7 +1448,7 @@ async function runCopyCatGame(interaction, pet, speciesData, userId, petId) {
         new ButtonBuilder()
           .setCustomId(`mg_cc_${petId}_${a.label}_${step}_${ts}`)
           .setLabel(a.label)
-
+          .setEmoji(a.emoji)
           .setStyle(ButtonStyle.Primary)
       )
     );
@@ -1499,7 +1499,7 @@ async function runSpotDiffGame(interaction, pet, speciesData, userId, petId) {
       new ButtonBuilder()
         .setCustomId(`mg_spot_${petId}_${i}_${ts}`)
         .setLabel(`${i + 1}`)
-
+        .setEmoji(emoji)
         .setStyle(ButtonStyle.Primary)
     )
   );
