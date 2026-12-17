@@ -986,9 +986,9 @@ async function handleFeedMenu(interaction, guildId, userId, settings) {
     );
 
   const row = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_feed_basic_${pet.id}_u_${userId}`).setLabel('Basic').setEmoji('🍖').setStyle(ButtonStyle.Success).setDisabled(effective.hunger >= 100),
-    new ButtonBuilder().setCustomId(`pet_feed_premium_${pet.id}_u_${userId}`).setLabel('Premium').setEmoji('🥩').setStyle(ButtonStyle.Success).setDisabled(effective.hunger >= 100 && effective.happiness >= 100),
-    new ButtonBuilder().setCustomId(`pet_feed_treat_${pet.id}_u_${userId}`).setLabel('Treat').setEmoji('🍰').setStyle(ButtonStyle.Success).setDisabled(effective.happiness >= 100),
+    new ButtonBuilder().setCustomId(`pet_feed_basic_${pet.id}_u_${userId}`).setLabel('Basic').setStyle(ButtonStyle.Success).setDisabled(effective.hunger >= 100),
+    new ButtonBuilder().setCustomId(`pet_feed_premium_${pet.id}_u_${userId}`).setLabel('Premium').setStyle(ButtonStyle.Success).setDisabled(effective.hunger >= 100 && effective.happiness >= 100),
+    new ButtonBuilder().setCustomId(`pet_feed_treat_${pet.id}_u_${userId}`).setLabel('Treat').setStyle(ButtonStyle.Success).setDisabled(effective.happiness >= 100),
     new ButtonBuilder().setCustomId(`pet_view_${pet.id}_u_${userId}`).setLabel('Back').setEmoji('◀️').setStyle(ButtonStyle.Danger),
   );
 
