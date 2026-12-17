@@ -366,26 +366,26 @@ async function showMainPanel(interaction, guildId, userId, settings, isUpdate = 
 
   // Row 1: My Pets, My Eggs
   const row1 = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_panel_mypets_u_${userId}`).setLabel('My Pets').setEmoji('🐾').setStyle(ButtonStyle.Primary).setDisabled(pets.length === 0),
-    new ButtonBuilder().setCustomId(`pet_myeggs_u_${userId}`).setLabel('My Eggs').setEmoji('🥚').setStyle(ButtonStyle.Primary).setDisabled(eggs.length === 0),
+    new ButtonBuilder().setCustomId(`pet_panel_mypets_u_${userId}`).setLabel('My Pets').setStyle(ButtonStyle.Primary).setDisabled(pets.length === 0),
+    new ButtonBuilder().setCustomId(`pet_myeggs_u_${userId}`).setLabel('My Eggs').setStyle(ButtonStyle.Primary).setDisabled(eggs.length === 0),
   );
 
   // Row 2: Pet Shop, Kennel
   const row2 = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_panel_shop_u_${userId}`).setLabel('Pet Shop').setEmoji('🛒').setStyle(ButtonStyle.Primary),
-    new ButtonBuilder().setCustomId(`pet_panel_kennel_u_${userId}`).setLabel('Kennel').setEmoji('🏠').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_panel_shop_u_${userId}`).setLabel('Pet Shop').setStyle(ButtonStyle.Primary),
+    new ButtonBuilder().setCustomId(`pet_panel_kennel_u_${userId}`).setLabel('Kennel').setStyle(ButtonStyle.Secondary),
   );
 
   // Row 3: Breed, Sell, Trade
   const row3 = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_breed_menu_u_${userId}`).setLabel(breedingLabel).setEmoji('💕').setStyle(breedingStyle).setDisabled(!settings.breedingEnabled),
-    new ButtonBuilder().setCustomId(`pet_transfer_menu_u_${userId}`).setLabel('Sell').setEmoji('🎁').setStyle(ButtonStyle.Secondary).setDisabled(!settings.transferEnabled || pets.length === 0),
-    new ButtonBuilder().setCustomId(`pet_trade_menu_u_${userId}`).setLabel('Trade').setEmoji('🤝').setStyle(ButtonStyle.Secondary).setDisabled(!settings.transferEnabled || pets.length === 0),
+    new ButtonBuilder().setCustomId(`pet_breed_menu_u_${userId}`).setLabel(breedingLabel).setStyle(breedingStyle).setDisabled(!settings.breedingEnabled),
+    new ButtonBuilder().setCustomId(`pet_transfer_menu_u_${userId}`).setLabel('Sell').setStyle(ButtonStyle.Secondary).setDisabled(!settings.transferEnabled || pets.length === 0),
+    new ButtonBuilder().setCustomId(`pet_trade_menu_u_${userId}`).setLabel('Trade').setStyle(ButtonStyle.Secondary).setDisabled(!settings.transferEnabled || pets.length === 0),
   );
 
   // Row 4: Dismiss
   const row4 = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_dismiss_u_${userId}`).setLabel('Dismiss').setEmoji('❌').setStyle(ButtonStyle.Danger),
+    new ButtonBuilder().setCustomId(`pet_dismiss_u_${userId}`).setLabel('Dismiss').setStyle(ButtonStyle.Danger),
   );
 
   const components = [row1, row2, row3, row4];
@@ -401,7 +401,7 @@ async function showMainPanel(interaction, guildId, userId, settings, isUpdate = 
         new ButtonBuilder()
           .setCustomId(`pet_recover_${r.id}_u_${userId}`)
           .setLabel(label.length > 80 ? label.substring(0, 77) + '...' : label)
-          .setEmoji('🏃')
+
           .setStyle(cost === 0 ? ButtonStyle.Success : ButtonStyle.Primary)
       );
     }
@@ -491,13 +491,13 @@ async function showShopPanel(interaction, guildId, userId, settings, page = 0) {
   const navRow = new ActionRowBuilder();
   if (totalPages > 1) {
     navRow.addComponents(
-      new ButtonBuilder().setCustomId(`pet_shop_page_${page - 1}_u_${userId}`).setLabel('◀️').setStyle(ButtonStyle.Secondary).setDisabled(page === 0),
-      new ButtonBuilder().setCustomId(`pet_shop_page_${page + 1}_u_${userId}`).setLabel('▶️').setStyle(ButtonStyle.Secondary).setDisabled(page >= totalPages - 1),
+      new ButtonBuilder().setCustomId(`pet_shop_page_${page - 1}_u_${userId}`).setLabel('Previous').setStyle(ButtonStyle.Secondary).setDisabled(page === 0),
+      new ButtonBuilder().setCustomId(`pet_shop_page_${page + 1}_u_${userId}`).setLabel('Next').setStyle(ButtonStyle.Secondary).setDisabled(page >= totalPages - 1),
     );
   }
   navRow.addComponents(
-    new ButtonBuilder().setCustomId(`pet_egg_shop_u_${userId}`).setLabel('Eggs').setEmoji('🥚').setStyle(ButtonStyle.Success),
-    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back').setEmoji('◀️').setStyle(ButtonStyle.Danger),
+    new ButtonBuilder().setCustomId(`pet_egg_shop_u_${userId}`).setLabel('Eggs').setStyle(ButtonStyle.Success),
+    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back').setStyle(ButtonStyle.Danger),
   );
   components.push(navRow);
 
@@ -568,8 +568,8 @@ async function handleShopSelectPet(interaction, guildId, userId, settings) {
   }
 
   const row = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_namebuy_${slotNumber}_v_${variant}_u_${userId}`).setLabel('Name This Pet').setEmoji('✏️').setStyle(ButtonStyle.Success),
-    new ButtonBuilder().setCustomId(`pet_shop_page_0_u_${userId}`).setLabel('Back to Shop').setEmoji('◀️').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_namebuy_${slotNumber}_v_${variant}_u_${userId}`).setLabel('Name This Pet').setStyle(ButtonStyle.Success),
+    new ButtonBuilder().setCustomId(`pet_shop_page_0_u_${userId}`).setLabel('Back to Shop').setStyle(ButtonStyle.Secondary),
   );
 
   return interaction.update({ embeds: [embed], components: [row], files });
@@ -701,8 +701,8 @@ async function showMyPetsPanel(interaction, guildId, userId, settings) {
       .setDescription('You have no pets! Visit the shop to adopt one.');
 
     const row = new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setCustomId(`pet_panel_shop_u_${userId}`).setLabel('Pet Shop').setEmoji('🛒').setStyle(ButtonStyle.Primary),
-      new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back').setEmoji('◀️').setStyle(ButtonStyle.Danger),
+      new ButtonBuilder().setCustomId(`pet_panel_shop_u_${userId}`).setLabel('Pet Shop').setStyle(ButtonStyle.Primary),
+      new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back').setStyle(ButtonStyle.Danger),
     );
 
     return interaction.update({ embeds: [embed], components: [row] });
@@ -750,8 +750,8 @@ async function showMyPetsPanel(interaction, guildId, userId, settings) {
   const components = [
     new ActionRowBuilder().addComponents(select),
     new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setCustomId(`pet_reorder_u_${userId}`).setLabel('Reorder').setEmoji('🔀').setStyle(ButtonStyle.Secondary),
-      new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back').setEmoji('◀️').setStyle(ButtonStyle.Danger),
+      new ButtonBuilder().setCustomId(`pet_reorder_u_${userId}`).setLabel('Reorder').setStyle(ButtonStyle.Secondary),
+      new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back').setStyle(ButtonStyle.Danger),
     ),
   ];
 
@@ -791,12 +791,12 @@ async function showReorderPanel(interaction, guildId, userId, settings, selected
     })));
 
   const moveRow = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_reorder_up_${selId}_u_${userId}`).setLabel('Move Up').setEmoji('⬆️').setStyle(ButtonStyle.Primary).setDisabled(selIndex === 0),
-    new ButtonBuilder().setCustomId(`pet_reorder_down_${selId}_u_${userId}`).setLabel('Move Down').setEmoji('⬇️').setStyle(ButtonStyle.Primary).setDisabled(selIndex === pets.length - 1),
+    new ButtonBuilder().setCustomId(`pet_reorder_up_${selId}_u_${userId}`).setLabel('Move Up').setStyle(ButtonStyle.Primary).setDisabled(selIndex === 0),
+    new ButtonBuilder().setCustomId(`pet_reorder_down_${selId}_u_${userId}`).setLabel('Move Down').setStyle(ButtonStyle.Primary).setDisabled(selIndex === pets.length - 1),
   );
 
   const backRow = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_panel_mypets_u_${userId}`).setLabel('Done').setEmoji('✅').setStyle(ButtonStyle.Success),
+    new ButtonBuilder().setCustomId(`pet_panel_mypets_u_${userId}`).setLabel('Done').setStyle(ButtonStyle.Success),
   );
 
   return interaction.update({ embeds: [embed], components: [new ActionRowBuilder().addComponents(select), moveRow, backRow] });
@@ -919,32 +919,32 @@ async function showPetDetail(interaction, guildId, userId, settings, pet) {
 
   // Row 1: Feed, Play, Train
   const row1 = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_feedmenu_${pet.id}_u_${userId}`).setLabel('Feed').setEmoji('🍖').setStyle(ButtonStyle.Success).setDisabled(isFull),
-    new ButtonBuilder().setCustomId(`pet_play_${pet.id}_u_${userId}`).setLabel('Play').setEmoji('🎮').setStyle(ButtonStyle.Primary).setDisabled(!canPlay),
-    new ButtonBuilder().setCustomId(`pet_train_${pet.id}_u_${userId}`).setLabel('Train').setEmoji('📚').setStyle(ButtonStyle.Primary).setDisabled(!canTrain),
+    new ButtonBuilder().setCustomId(`pet_feedmenu_${pet.id}_u_${userId}`).setLabel('Feed').setStyle(ButtonStyle.Success).setDisabled(isFull),
+    new ButtonBuilder().setCustomId(`pet_play_${pet.id}_u_${userId}`).setLabel('Play').setStyle(ButtonStyle.Primary).setDisabled(!canPlay),
+    new ButtonBuilder().setCustomId(`pet_train_${pet.id}_u_${userId}`).setLabel('Train').setStyle(ButtonStyle.Primary).setDisabled(!canTrain),
   );
 
   // Row 2: Set Active, All Pets
   const row2 = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_active_${pet.id}_u_${userId}`).setLabel(isActive ? 'Active' : 'Set Active').setEmoji('⚔️').setStyle(isActive ? ButtonStyle.Success : ButtonStyle.Secondary).setDisabled(isActive),
-    new ButtonBuilder().setCustomId(`pet_panel_mypets_u_${userId}`).setLabel('All Pets').setEmoji('🐾').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_active_${pet.id}_u_${userId}`).setLabel(isActive ? 'Active' : 'Set Active').setStyle(isActive ? ButtonStyle.Success : ButtonStyle.Secondary).setDisabled(isActive),
+    new ButtonBuilder().setCustomId(`pet_panel_mypets_u_${userId}`).setLabel('All Pets').setStyle(ButtonStyle.Secondary),
   );
 
   // Row 3: Rename, Ancestry
   const row3 = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_rename_${pet.id}_u_${userId}`).setLabel('Rename').setEmoji('✏️').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_rename_${pet.id}_u_${userId}`).setLabel('Rename').setStyle(ButtonStyle.Secondary),
     new ButtonBuilder()
       .setCustomId(`pet_lineage_${pet.id}_u_${userId}`)
       .setLabel('Ancestry')
-      .setEmoji('🧬')
+
       .setStyle(ButtonStyle.Secondary)
       .setDisabled(!hasLineage),
   );
 
   // Row 4: Release, Back
   const row4 = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_release_${pet.id}_u_${userId}`).setLabel('Release').setEmoji('🔓').setStyle(ButtonStyle.Danger),
-    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back').setEmoji('◀️').setStyle(ButtonStyle.Danger),
+    new ButtonBuilder().setCustomId(`pet_release_${pet.id}_u_${userId}`).setLabel('Release').setStyle(ButtonStyle.Danger),
+    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back').setStyle(ButtonStyle.Danger),
   );
 
   const __beforeUpdate = Date.now();
@@ -989,7 +989,7 @@ async function handleFeedMenu(interaction, guildId, userId, settings) {
     new ButtonBuilder().setCustomId(`pet_feed_basic_${pet.id}_u_${userId}`).setLabel('Basic').setStyle(ButtonStyle.Success).setDisabled(effective.hunger >= 100),
     new ButtonBuilder().setCustomId(`pet_feed_premium_${pet.id}_u_${userId}`).setLabel('Premium').setStyle(ButtonStyle.Success).setDisabled(effective.hunger >= 100 && effective.happiness >= 100),
     new ButtonBuilder().setCustomId(`pet_feed_treat_${pet.id}_u_${userId}`).setLabel('Treat').setStyle(ButtonStyle.Success).setDisabled(effective.happiness >= 100),
-    new ButtonBuilder().setCustomId(`pet_view_${pet.id}_u_${userId}`).setLabel('Back').setEmoji('◀️').setStyle(ButtonStyle.Danger),
+    new ButtonBuilder().setCustomId(`pet_view_${pet.id}_u_${userId}`).setLabel('Back').setStyle(ButtonStyle.Danger),
   );
 
   return interaction.update({ embeds: [embed], components: [row], files: [] });
@@ -1092,7 +1092,7 @@ async function handlePlay(interaction, guildId, userId, settings) {
 
   const row = new ActionRowBuilder().addComponents(
     new ButtonBuilder().setCustomId(`pet_view_${petId}_u_${userId}`).setLabel('Back to Pet').setStyle(ButtonStyle.Primary),
-    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Main Panel').setEmoji('◀️').setStyle(ButtonStyle.Danger),
+    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Main Panel').setStyle(ButtonStyle.Danger),
   );
 
   return interaction.editReply({ embeds: [embed], components: [row], files: [] });
@@ -1162,7 +1162,7 @@ async function handleTrain(interaction, guildId, userId, settings) {
 
   const row = new ActionRowBuilder().addComponents(
     new ButtonBuilder().setCustomId(`pet_view_${petId}_u_${userId}`).setLabel('Back to Pet').setStyle(ButtonStyle.Primary),
-    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Main Panel').setEmoji('◀️').setStyle(ButtonStyle.Danger),
+    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Main Panel').setStyle(ButtonStyle.Danger),
   );
 
   return interaction.editReply({ embeds: [embed], components: [row], files: [] });
@@ -1193,7 +1193,7 @@ async function runFetchGame(interaction, pet, speciesData, userId, petId) {
     .setDescription(`${speciesData.emoji} **${pet.name}** threw the ball!\n\n**Quick, press Catch!** ⏱️ *5 seconds!*`);
 
   const row = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`mg_catch_${petId}_${ts}`).setLabel('Catch!').setEmoji('🎾').setStyle(ButtonStyle.Success),
+    new ButtonBuilder().setCustomId(`mg_catch_${petId}_${ts}`).setLabel('Catch!').setStyle(ButtonStyle.Success),
   );
 
   const msg = await interaction.editReply({ embeds: [catchEmbed], components: [row] });
@@ -1232,7 +1232,7 @@ async function runHotColdGame(interaction, pet, speciesData, userId, petId) {
       new ButtonBuilder()
         .setCustomId(`mg_hc1_${petId}_${spot.id}_${ts}`)
         .setLabel(spot.label)
-        .setEmoji(spot.emoji)
+
         .setStyle(ButtonStyle.Primary)
     )
   );
@@ -1273,7 +1273,7 @@ async function runHotColdGame(interaction, pet, speciesData, userId, petId) {
       new ButtonBuilder()
         .setCustomId(`mg_hc2_${petId}_${spot.id}_${ts}`)
         .setLabel(spot.label)
-        .setEmoji(spot.emoji)
+
         .setStyle(ButtonStyle.Primary)
     )
   );
@@ -1378,7 +1378,7 @@ async function runCatchPetGame(interaction, pet, speciesData, userId, petId) {
   const hiddenEmbed = new EmbedBuilder()
     .setColor(0xE67E22)
     .setTitle('🎯 Where were they?')
-    .setDescription(`${speciesData.emoji} **${pet.name}** vanished! **Click where they were!**`);
+    .setDescription(`${speciesData.emoji} **${pet.name}** vanished! **Click the number for where they were!**\n\n\`1 2 3\n4 5 6\n7 8 9\``);
 
   const rows = [];
   for (let r = 0; r < 3; r++) {
@@ -1388,7 +1388,7 @@ async function runCatchPetGame(interaction, pet, speciesData, userId, petId) {
       row.addComponents(
         new ButtonBuilder()
           .setCustomId(`mg_catch_g_${petId}_${idx}_${ts}`)
-          .setLabel('⬜')
+          .setLabel(`${idx + 1}`)
           .setStyle(ButtonStyle.Secondary)
       );
     }
@@ -1448,7 +1448,7 @@ async function runCopyCatGame(interaction, pet, speciesData, userId, petId) {
         new ButtonBuilder()
           .setCustomId(`mg_cc_${petId}_${a.label}_${step}_${ts}`)
           .setLabel(a.label)
-          .setEmoji(a.emoji)
+
           .setStyle(ButtonStyle.Primary)
       )
     );
@@ -1499,7 +1499,7 @@ async function runSpotDiffGame(interaction, pet, speciesData, userId, petId) {
       new ButtonBuilder()
         .setCustomId(`mg_spot_${petId}_${i}_${ts}`)
         .setLabel(`${i + 1}`)
-        .setEmoji(emoji)
+
         .setStyle(ButtonStyle.Primary)
     )
   );
@@ -1649,7 +1649,7 @@ async function handleReleaseExecute(interaction, guildId, userId, settings) {
     .setTimestamp();
 
   const row = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back to Panel').setEmoji('◀️').setStyle(ButtonStyle.Primary),
+    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back to Panel').setStyle(ButtonStyle.Primary),
   );
 
   return interaction.update({ embeds: [embed], components: [row] });
@@ -1767,14 +1767,14 @@ async function showKennelPanel(interaction, guildId, userId, settings) {
       new ButtonBuilder()
         .setCustomId(`pet_kennel_buy_${kennel.level + 1}_u_${userId}`)
         .setLabel(`Upgrade (${nextCost.toLocaleString()})`)
-        .setEmoji('⬆️')
+
         .setStyle(ButtonStyle.Success)
         .setDisabled(!canAfford),
     ));
   }
 
   components.push(new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back').setEmoji('◀️').setStyle(ButtonStyle.Danger),
+    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back').setStyle(ButtonStyle.Danger),
   ));
 
   return interaction.update({ embeds: [embed], components });
@@ -1854,7 +1854,7 @@ async function showEggShopPanel(interaction, guildId, userId, settings) {
       return new ButtonBuilder()
         .setCustomId(`pet_egg_buy_${type}_u_${userId}`)
         .setLabel(`${eggData.name} (${abbreviateNumber(discPrice)})`)
-        .setEmoji(eggData.emoji)
+
         .setStyle(ButtonStyle.Success)
         .setDisabled(!canAfford);
     }),
@@ -1862,9 +1862,9 @@ async function showEggShopPanel(interaction, guildId, userId, settings) {
   components.push(buyRow);
 
   const navRow = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_panel_shop_u_${userId}`).setLabel('Pet Shop').setEmoji('🛒').setStyle(ButtonStyle.Secondary),
-    new ButtonBuilder().setCustomId(`pet_myeggs_u_${userId}`).setLabel('My Eggs').setEmoji('🥚').setStyle(ButtonStyle.Primary).setDisabled(eggCount === 0),
-    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back').setEmoji('◀️').setStyle(ButtonStyle.Danger),
+    new ButtonBuilder().setCustomId(`pet_panel_shop_u_${userId}`).setLabel('Pet Shop').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_myeggs_u_${userId}`).setLabel('My Eggs').setStyle(ButtonStyle.Primary).setDisabled(eggCount === 0),
+    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back').setStyle(ButtonStyle.Danger),
   );
   components.push(navRow);
 
@@ -1927,9 +1927,9 @@ async function handleEggBuy(interaction, guildId, userId, settings) {
     .setTimestamp();
 
   const row = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_myeggs_u_${userId}`).setLabel('My Eggs').setEmoji('🥚').setStyle(ButtonStyle.Primary),
-    new ButtonBuilder().setCustomId(`pet_egg_shop_u_${userId}`).setLabel('Buy Another').setEmoji('🛒').setStyle(ButtonStyle.Secondary),
-    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back').setEmoji('◀️').setStyle(ButtonStyle.Danger),
+    new ButtonBuilder().setCustomId(`pet_myeggs_u_${userId}`).setLabel('My Eggs').setStyle(ButtonStyle.Primary),
+    new ButtonBuilder().setCustomId(`pet_egg_shop_u_${userId}`).setLabel('Buy Another').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back').setStyle(ButtonStyle.Danger),
   );
 
   const __beforeUpdate = Date.now();
@@ -1968,8 +1968,8 @@ async function showMyEggsPanel(interaction, guildId, userId, settings, focusEggI
       .setTimestamp();
 
     const row = new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setCustomId(`pet_egg_shop_u_${userId}`).setLabel('Egg Shop').setEmoji('🥚').setStyle(ButtonStyle.Success),
-      new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back').setEmoji('◀️').setStyle(ButtonStyle.Danger),
+      new ButtonBuilder().setCustomId(`pet_egg_shop_u_${userId}`).setLabel('Egg Shop').setStyle(ButtonStyle.Success),
+      new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back').setStyle(ButtonStyle.Danger),
     );
 
     return interaction.update({ embeds: [embed], components: [row], files: [] });
@@ -2040,7 +2040,7 @@ async function showMyEggsPanel(interaction, guildId, userId, settings, focusEggI
       new ButtonBuilder()
         .setCustomId(`pet_egg_hatch_${focusEgg.id}_u_${userId}`)
         .setLabel(`Hatch ${focusData.name}`)
-        .setEmoji('🐣')
+
         .setStyle(ButtonStyle.Success),
     );
   } else {
@@ -2048,7 +2048,7 @@ async function showMyEggsPanel(interaction, guildId, userId, settings, focusEggI
       new ButtonBuilder()
         .setCustomId(`pet_egg_warm_${focusEgg.id}_u_${userId}`)
         .setLabel(`Warm ${focusData.name} (${focusData.warmCost.toLocaleString()} ${currency.replace(/<:[^:]+:\d+>/g, '').trim() || 'coins'})`)
-        .setEmoji('🌡️')
+
         .setStyle(ButtonStyle.Primary)
         .setDisabled(!focusWarmReady),
     );
@@ -2058,15 +2058,15 @@ async function showMyEggsPanel(interaction, guildId, userId, settings, focusEggI
       new ButtonBuilder()
         .setCustomId(`pet_egg_warmall_u_${userId}`)
         .setLabel(`Warm All Ready (${warmEligible.length})`)
-        .setEmoji('🔥')
+
         .setStyle(ButtonStyle.Secondary),
     );
   }
   components.push(actionRow);
 
   const navRow = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_egg_shop_u_${userId}`).setLabel('Egg Shop').setEmoji('🥚').setStyle(ButtonStyle.Success),
-    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back').setEmoji('◀️').setStyle(ButtonStyle.Danger),
+    new ButtonBuilder().setCustomId(`pet_egg_shop_u_${userId}`).setLabel('Egg Shop').setStyle(ButtonStyle.Success),
+    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Back').setStyle(ButtonStyle.Danger),
   );
   components.push(navRow);
 
@@ -2205,7 +2205,7 @@ async function handleEggHatch(interaction, guildId, userId, settings) {
     new ButtonBuilder()
       .setCustomId(`pet_egg_name_${species}_${rarity}_${sex}_${shiny}_${variant}_u_${userId}`)
       .setLabel('Name This Pet')
-      .setEmoji('✏️')
+
       .setStyle(ButtonStyle.Success),
   );
 
@@ -2286,9 +2286,9 @@ async function handleEggNameModal(interaction, guildId, userId, settings) {
   }
 
   const row = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_panel_mypets_u_${userId}`).setLabel('My Pets').setEmoji('🐾').setStyle(ButtonStyle.Primary),
-    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Pet Panel').setEmoji('◀️').setStyle(ButtonStyle.Secondary),
-    new ButtonBuilder().setCustomId(`pet_dismiss_u_${userId}`).setLabel('Dismiss').setEmoji('❌').setStyle(ButtonStyle.Danger),
+    new ButtonBuilder().setCustomId(`pet_panel_mypets_u_${userId}`).setLabel('My Pets').setStyle(ButtonStyle.Primary),
+    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Pet Panel').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_dismiss_u_${userId}`).setLabel('Dismiss').setStyle(ButtonStyle.Danger),
   );
 
   // Check if server announcement needed (legendary or shiny)
@@ -2320,7 +2320,7 @@ async function showBreedingPanel(interaction, guildId, userId, settings, initial
   await interaction.deferUpdate();
   const currency = getCurrency(guildId);
   const pets = getUserPets(guildId, userId);
-  
+
   // Filter breedable pets (Adult/Elder, not gestating)
   const breedablePets = pets.filter(p => {
     const phase = getPhase(p.level);
@@ -2419,7 +2419,7 @@ async function showBreedingPanel(interaction, guildId, userId, settings, initial
       allGestating.push(p);
     }
   }
-  
+
   const readyBirths = allGestating.filter(p => {
     const now = Date.now();
     const ready = p.gestation_end <= now;
@@ -2439,7 +2439,7 @@ async function showBreedingPanel(interaction, guildId, userId, settings, initial
         new ButtonBuilder()
           .setCustomId(`pet_birth_${p.id}_u_${userId}`)
           .setLabel(`Birth: ${p.name}`)
-          .setEmoji('🎉')
+
           .setStyle(ButtonStyle.Success)
       );
     });
@@ -2505,9 +2505,9 @@ async function showBreedingPanel(interaction, guildId, userId, settings, initial
   cleanupExpiredBreedingRequests(guildId);
 
   const navRow = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_stud_request_u_${userId}`).setLabel('Breed with Another Player').setEmoji('🔗').setStyle(ButtonStyle.Primary).setDisabled(breedablePets.length === 0),
-    new ButtonBuilder().setCustomId(`pet_panel_mypets_u_${userId}`).setLabel('My Pets').setEmoji('🐾').setStyle(ButtonStyle.Secondary),
-    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Main Panel').setEmoji('◀️').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_stud_request_u_${userId}`).setLabel('Breed with Another Player').setStyle(ButtonStyle.Primary).setDisabled(breedablePets.length === 0),
+    new ButtonBuilder().setCustomId(`pet_panel_mypets_u_${userId}`).setLabel('My Pets').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Main Panel').setStyle(ButtonStyle.Secondary),
   );
   rows.push(navRow);
 
@@ -2577,7 +2577,7 @@ async function handleBreedSelectPet(interaction, guildId, userId, settings) {
     new ButtonBuilder()
       .setCustomId(`pet_breed_confirm_${maleId}_${femaleId}_u_${userId}`)
       .setLabel(`Breed (${fee.toLocaleString()})`)
-      .setEmoji('💕')
+
       .setStyle(ButtonStyle.Success),
     new ButtonBuilder()
       .setCustomId(`pet_breed_cancel_u_${userId}`)
@@ -2658,8 +2658,8 @@ async function handleBreedConfirm(interaction, guildId, userId, settings) {
     .setTimestamp();
 
   const row = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_breed_menu_u_${userId}`).setLabel('Breeding').setEmoji('💕').setStyle(ButtonStyle.Primary),
-    new ButtonBuilder().setCustomId(`pet_panel_mypets_u_${userId}`).setLabel('My Pets').setEmoji('🐾').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_breed_menu_u_${userId}`).setLabel('Breeding').setStyle(ButtonStyle.Primary),
+    new ButtonBuilder().setCustomId(`pet_panel_mypets_u_${userId}`).setLabel('My Pets').setStyle(ButtonStyle.Secondary),
   );
 
   await interaction.editReply({ embeds: [embed], components: [row], files: [] });
@@ -2734,7 +2734,7 @@ async function handleGiveBirth(interaction, guildId, userId, settings) {
     new ButtonBuilder()
       .setCustomId(`pet_birth_name_${result.species}_${result.rarity}_${result.sex}_${result.shiny}_${result.variant}_${motherId}_${fatherId}_u_${userId}`)
       .setLabel('Name This Pet')
-      .setEmoji('✏️')
+
       .setStyle(ButtonStyle.Success),
   );
 
@@ -2829,9 +2829,9 @@ async function handleBirthNameModal(interaction, guildId, userId, settings) {
   }
 
   const row = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_panel_mypets_u_${userId}`).setLabel('My Pets').setEmoji('🐾').setStyle(ButtonStyle.Primary),
-    new ButtonBuilder().setCustomId(`pet_breed_menu_u_${userId}`).setLabel('Breeding').setEmoji('💕').setStyle(ButtonStyle.Secondary),
-    new ButtonBuilder().setCustomId(`pet_dismiss_u_${userId}`).setLabel('Dismiss').setEmoji('❌').setStyle(ButtonStyle.Danger),
+    new ButtonBuilder().setCustomId(`pet_panel_mypets_u_${userId}`).setLabel('My Pets').setStyle(ButtonStyle.Primary),
+    new ButtonBuilder().setCustomId(`pet_breed_menu_u_${userId}`).setLabel('Breeding').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_dismiss_u_${userId}`).setLabel('Dismiss').setStyle(ButtonStyle.Danger),
   );
 
   // Announcement for legendary or shiny
@@ -2861,7 +2861,7 @@ async function showStudRequestPanel(interaction, guildId, userId, settings) {
   await interaction.deferUpdate();
   const currency = getCurrency(guildId);
   const pets = getUserPets(guildId, userId);
-  
+
   // Filter breedable pets (Adult/Elder, not gestating, not on cooldown if female)
   const breedablePets = pets.filter(p => {
     const phase = getPhase(p.level);
@@ -2918,8 +2918,8 @@ async function showStudRequestPanel(interaction, guildId, userId, settings) {
   }
 
   const navRow = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_breed_menu_u_${userId}`).setLabel('Back to Breeding').setEmoji('💕').setStyle(ButtonStyle.Secondary),
-    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Main Panel').setEmoji('◀️').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_breed_menu_u_${userId}`).setLabel('Back to Breeding').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Main Panel').setStyle(ButtonStyle.Secondary),
   );
   rows.push(navRow);
 
@@ -2940,7 +2940,7 @@ async function handleBreedPartnerSelect(interaction, guildId, userId, settings) 
 async function handleStudMyPetSelect(interaction, guildId, userId, settings) {
   const petId = parseInt(interaction.values[0]);
   const pet = getPet(petId);
-  
+
   if (!pet || pet.owner_id !== userId) {
     return interaction.reply({ content: '❌ Pet not found or not yours.', flags: 64 });
   }
@@ -2973,7 +2973,7 @@ async function handleStudMyPetSelect(interaction, guildId, userId, settings) {
   );
 
   const navRow = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_stud_request_u_${userId}`).setLabel('Back').setEmoji('◀️').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_stud_request_u_${userId}`).setLabel('Back').setStyle(ButtonStyle.Secondary),
   );
 
   await interaction.editReply({ embeds: [embed], components: [userSelectRow, navRow], files: [] });
@@ -2984,7 +2984,7 @@ async function handleStudTargetUserSelect(interaction, guildId, userId, settings
   // pet_stud_targetuser_<petId>_u_<userId>
   const parts = interaction.customId.split('_');
   const petId = parseInt(parts[3]);
-  
+
   const myPet = getPet(petId);
   if (!myPet || myPet.owner_id !== userId) {
     return interaction.reply({ content: '❌ Pet not found.', flags: 64 });
@@ -3001,7 +3001,7 @@ async function handleStudTargetUserSelect(interaction, guildId, userId, settings
 
   // Get target user's pets
   const targetPets = getUserPets(guildId, targetUserId);
-  
+
   // Find compatible pets (same species, opposite sex, breedable)
   const oppositeSex = normalizeSex(myPet.sex) === 'M' ? 'F' : 'M';
   const compatiblePets = targetPets.filter(p => {
@@ -3027,7 +3027,7 @@ async function handleStudTargetUserSelect(interaction, guildId, userId, settings
       );
 
     const row = new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setCustomId(`pet_breed_menu_u_${userId}`).setLabel('Back').setEmoji('◀️').setStyle(ButtonStyle.Secondary),
+      new ButtonBuilder().setCustomId(`pet_breed_menu_u_${userId}`).setLabel('Back').setStyle(ButtonStyle.Secondary),
     );
 
     return interaction.editReply({ embeds: [embed], components: [row], files: [] });
@@ -3065,7 +3065,7 @@ async function handleStudTargetUserSelect(interaction, guildId, userId, settings
   );
 
   const navRow = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_stud_request_u_${userId}`).setLabel('Back').setEmoji('◀️').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_stud_request_u_${userId}`).setLabel('Back').setStyle(ButtonStyle.Secondary),
   );
 
   await interaction.editReply({ embeds: [embed], components: [selectRow, navRow], files: [] });
@@ -3138,12 +3138,12 @@ async function handleStudPartnerSelect(interaction, guildId, userId, settings) {
     new ButtonBuilder()
       .setCustomId(`pet_stud_accept_${request.id}_p_${targetUserId}`)
       .setLabel('Accept')
-      .setEmoji('✅')
+
       .setStyle(ButtonStyle.Success),
     new ButtonBuilder()
       .setCustomId(`pet_stud_decline_${request.id}_p_${targetUserId}`)
       .setLabel('Decline')
-      .setEmoji('❌')
+
       .setStyle(ButtonStyle.Danger)
   );
 
@@ -3286,12 +3286,12 @@ async function handleStudAcceptSubmit(interaction, guildId, userId, settings) {
     new ButtonBuilder()
       .setCustomId(`pet_stud_feeaccept_${requestId}_r_${requesterId}`)
       .setLabel('Accept & Breed')
-      .setEmoji('✅')
+
       .setStyle(ButtonStyle.Success),
     new ButtonBuilder()
       .setCustomId(`pet_stud_feedecline_${requestId}_r_${requesterId}`)
       .setLabel('Decline')
-      .setEmoji('❌')
+
       .setStyle(ButtonStyle.Danger)
   );
 
@@ -3548,8 +3548,8 @@ async function showTransferPanel(interaction, guildId, userId, settings, initial
   }
 
   const navRow = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_panel_mypets_u_${userId}`).setLabel('My Pets').setEmoji('🐾').setStyle(ButtonStyle.Secondary),
-    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Main Panel').setEmoji('◀️').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_panel_mypets_u_${userId}`).setLabel('My Pets').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Main Panel').setStyle(ButtonStyle.Secondary),
   );
   rows.push(navRow);
 
@@ -3595,7 +3595,7 @@ async function handleTransferTargetSelect(interaction, guildId, userId, settings
   );
 
   const navRow = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_transfer_menu_u_${userId}`).setLabel('Back').setEmoji('◀️').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_transfer_menu_u_${userId}`).setLabel('Back').setStyle(ButtonStyle.Secondary),
   );
 
   await interaction.editReply({ embeds: [embed], components: [userSelectRow, navRow], files: [] });
@@ -3709,12 +3709,12 @@ async function handleTransferPriceSubmit(interaction, guildId, userId, settings)
     new ButtonBuilder()
       .setCustomId(`pet_transfer_accept_${petId}_${userId}_${targetUserId}_${price}`)
       .setLabel(price > 0 ? `Accept (${price.toLocaleString()})` : 'Accept Gift')
-      .setEmoji('✅')
+
       .setStyle(ButtonStyle.Success),
     new ButtonBuilder()
       .setCustomId(`pet_transfer_decline_${petId}_${userId}_${targetUserId}`)
       .setLabel('Decline')
-      .setEmoji('❌')
+
       .setStyle(ButtonStyle.Danger),
   );
 
@@ -3890,7 +3890,7 @@ async function showTradePanel(interaction, guildId, userId, settings) {
   }
 
   const navRow = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Main Panel').setEmoji('◀️').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_panel_main_u_${userId}`).setLabel('Main Panel').setStyle(ButtonStyle.Secondary),
   );
   rows.push(navRow);
 
@@ -3936,7 +3936,7 @@ async function handleTradeSelectPet(interaction, guildId, userId, settings) {
   );
 
   const navRow = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`pet_trade_menu_u_${userId}`).setLabel('Back').setEmoji('◀️').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId(`pet_trade_menu_u_${userId}`).setLabel('Back').setStyle(ButtonStyle.Secondary),
   );
 
   await interaction.editReply({ embeds: [embed], components: [userSelectRow, navRow], files: [] });
@@ -4033,7 +4033,7 @@ async function handleTradeUserSelect(interaction, guildId, userId, settings) {
     new ButtonBuilder()
       .setCustomId(`pet_trade_decline_${request.id}_${userId}`)
       .setLabel('Decline')
-      .setEmoji('❌')
+
       .setStyle(ButtonStyle.Danger),
   );
   rows.push(buttonRow);
@@ -4118,12 +4118,12 @@ async function handleTradePartnerSelectPet(interaction, guildId, userId, setting
     new ButtonBuilder()
       .setCustomId(`pet_trade_confirm_${requestId}_p_${userId}`)
       .setLabel('Confirm Trade')
-      .setEmoji('✅')
+
       .setStyle(ButtonStyle.Success),
     new ButtonBuilder()
       .setCustomId(`pet_trade_decline_${requestId}_${request.requester_id}`)
       .setLabel('Cancel')
-      .setEmoji('❌')
+
       .setStyle(ButtonStyle.Danger),
   );
 
@@ -4351,17 +4351,17 @@ async function handleLineageView(interaction, guildId, userId, settings) {
       new ButtonBuilder()
         .setCustomId(`pet_view_${pet.id}_u_${userId}`)
         .setLabel('Back to Pet')
-        .setEmoji('◀️')
+
         .setStyle(ButtonStyle.Primary),
       new ButtonBuilder()
         .setCustomId(`pet_panel_mypets_u_${userId}`)
         .setLabel('All Pets')
-        .setEmoji('🐾')
+
         .setStyle(ButtonStyle.Secondary),
       new ButtonBuilder()
         .setCustomId(`pet_dismiss_u_${userId}`)
         .setLabel('Dismiss')
-        .setEmoji('❌')
+
         .setStyle(ButtonStyle.Danger),
     );
 
